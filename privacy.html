@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Montviet HQ — Privacy Policy</title>
+<style>:root{color-scheme:light;--ink:#0f1b2d;--muted:#4a5568;--line:#d9dee7;--accent:#007f99}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff}
+main{max-width:760px;margin:0 auto;padding:40px 20px 64px}h1{font-size:28px;line-height:1.25;margin:0 0 8px}h2{font-size:19px;margin:32px 0 8px}
+p,li{margin:0 0 10px}.meta{color:var(--muted);font-size:14px}a{color:var(--accent)}nav{font-size:14px;margin-bottom:24px}
+.lang{border-top:1px solid var(--line);margin-top:40px;padding-top:8px}footer{border-top:1px solid var(--line);margin-top:48px;padding-top:12px;color:var(--muted);font-size:13px}</style>
+</head>
+<body>
+<main>
+<nav><a href="index.html">Montviet HQ</a> · Privacy Policy · <a href="#vi">Tiếng Việt</a></nav>
+<h1>Montviet HQ — Privacy Policy</h1>
+<p class="meta">Version 1.3 · effective 2026-12-08</p>
+<h2>1. Who this is for</h2>
+<p>Montviet Virtual Headquarters (“Montviet HQ”) is a private, local-first management tool. It runs on the operator’s own computer and is used only by the operator: the Founder &amp; CEO of Montviet, for the Founder’s own YouTube channels.</p>
+<p>No separate legal entity or postal address has been established for this tool, so none is stated here.</p>
+<p>Privacy contact: questions or complaints about the privacy practices of Montviet HQ can be sent to <a href="mailto:montviethq@gmail.com">montviethq@gmail.com</a>, which is handled by the operator of this installation.</p>
+<h2>2. YouTube API Services</h2>
+<p>Montviet HQ uses YouTube API Services (the YouTube Data API v3 and the YouTube Analytics API) to read analytics of the operator’s own channel so they can be shown in one dashboard.</p>
+<p>By using the YouTube features of Montviet HQ you agree to be bound by the YouTube Terms of Service (<a href="https://www.youtube.com/t/terms" rel="noopener">https://www.youtube.com/t/terms</a>). Google’s handling of personal data is described in the Google Privacy Policy (<a href="https://policies.google.com/privacy" rel="noopener">https://policies.google.com/privacy</a>).</p>
+<p>Montviet HQ’s use and transfer of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements, and to the YouTube API Services Terms of Service and Developer Policies.</p>
+<h2>3. What is accessed and stored, and why</h2>
+<p>Channel identity (channel ID and title): to confirm that the authorization belongs to the channel the operator intended.</p>
+<p>Video information of that channel (video IDs, titles, publication dates, durations): to list and label videos in the dashboard.</p>
+<p>Non-financial analytics of that channel, requested for a recent window of about 28 days at each synchronization (views, engaged views, watch time, average view duration, average percentage viewed, subscribers gained and lost): to show the channel’s performance to the operator.</p>
+<p>How figures are shown: exactly as YouTube returns them, with their dates. Montviet HQ does not create new or derived metrics from this data (for example, it shows subscribers gained and subscribers lost separately and does not compute a net figure) and never combines the data of different channels into one figure.</p>
+<p>Connection data (status, granted permissions, synchronization times, error codes): to operate and troubleshoot the connection.</p>
+<p>Not accessed: revenue or any monetary data, viewers’ personal data, comments, other Google account data (Gmail, Drive, contacts), or other people’s channels.</p>
+<h2>4. Read-only permissions</h2>
+<p>Access is granted on Google’s own consent page and is limited to exactly two permissions: view your YouTube account, channel and videos (youtube.readonly), and view non-financial YouTube Analytics reports (yt-analytics.readonly).</p>
+<p>Montviet HQ checks that only these two permissions were granted and, if not, revokes the authorization and stores nothing. It cannot upload, edit, delete or publish anything.</p>
+<h2>5. Where data is kept, sharing and protection</h2>
+<p>Everything is stored only on the operator’s computer, in a private folder that is not part of the project’s source repository and is never uploaded, published or sent to any server, AI service or third party. Montviet HQ has no server, no user accounts and no analytics of its own. Data is not sold or shared.</p>
+<p>Authorization tokens are stored encrypted with Windows data protection (DPAPI) and are never shown in the dashboard, logs or source control. The local connector listens only on this computer’s loopback address and checks the origin of every request.</p>
+<p>AI assistant: the operator maintains Montviet HQ with an AI coding assistant (Claude Code, by Anthropic), which the operator has approved for development, testing and operation. It works with test data and with check results that contain no data from YouTube API Services (counts, pass/fail, connection status). Data obtained from YouTube API Services, including aggregated or derived data, is not sent to the assistant or to any other AI model.</p>
+<h2>6. How long data is kept and refreshed</h2>
+<p>Video information (titles, publication dates, durations) and video tables are kept for at most 30 days after their last refresh: after that they are not displayed and are deleted.</p>
+<p>Daily channel statistics obtained by a synchronization made after this version was accepted may be kept as history, shown with their dates, for at most 365 days — and only while the authorization is verified again at least every 30 days. If it is not verified within 30 days, that history is deleted. Data obtained before this version keeps the 30-day limit.</p>
+<p>Authorization check: while the computer is on, Montviet HQ checks at most once a day (and when the connector starts or synchronizes) that the authorization is still valid. The check renews the authorization only; it does not download new analytics. If the authorization cannot be renewed or has been revoked, the token and all stored data of that channel are deleted at once.</p>
+<h2>7. Revoking access and deleting data</h2>
+<p>In Montviet HQ: Disconnect on the Connections &amp; Sync page revokes the authorization at Google first, then immediately deletes the stored token and all synchronized data of that channel (well within the 7 days the YouTube API Services Developer Policies allow). Deleting data in Montviet HQ does not change or delete anything on YouTube: your channel, videos and YouTube’s own data stay as they are.</p>
+<p>At Google: you can remove access at any time on Google’s security settings page (<a href="https://myaccount.google.com/permissions" rel="noopener">https://myaccount.google.com/permissions</a>). Google does not notify Montviet HQ; it detects the revocation at its next daily authorization check, start or synchronization and then deletes the channel’s data at once. To delete without waiting, use Disconnect.</p>
+<p>The operator can also delete the private data folder at any time.</p>
+<h2>8. Your control, changes and publication</h2>
+<p>Nothing is connected without the operator’s explicit consent on Google’s page and this policy’s acceptance on the Privacy Policy page. The operator decides which channel, when to synchronize and when to disconnect.</p>
+<p>A change to this policy changes its version; the new version must be accepted again before Montviet HQ connects or synchronizes.</p>
+<p>Publication: this policy is available inside Montviet HQ at all times. A public web copy of this policy and of the application information may be published on a free static web host (for example GitHub Pages); its current address and status are shown on the Privacy Policy page of Montviet HQ. Publishing or moving that copy does not change this policy. Visitors’ requests to that website are handled by its host, not by Montviet HQ, which receives nothing from them.</p>
+<h2>References</h2>
+<ul><li><a href="https://www.youtube.com/t/terms" rel="noopener">YouTube Terms of Service</a></li><li><a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a></li><li><a href="https://myaccount.google.com/permissions" rel="noopener">Google security settings (apps with access to your account)</a></li><li><a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services User Data Policy</a></li><li><a href="https://developers.google.com/youtube/terms/api-services-terms-of-service" rel="noopener">YouTube API Services Terms of Service</a></li><li><a href="https://developers.google.com/youtube/terms/developer-policies" rel="noopener">YouTube API Services Developer Policies</a></li></ul>
+<div class="lang" id="vi">
+<h1>Montviet HQ — Chính sách quyền riêng tư</h1>
+<p class="meta">Phiên bản 1.3 · hiệu lực 2026-12-08</p>
+<h2>1. Chính sách này dành cho ai</h2>
+<p>Montviet Virtual Headquarters (“Montviet HQ”) là công cụ quản lý riêng tư, ưu tiên chạy cục bộ. Công cụ chạy trên máy tính của chính người vận hành và chỉ do người vận hành sử dụng: Founder &amp; CEO của Montviet, cho các kênh YouTube của chính Founder.</p>
+<p>Chưa có pháp nhân riêng hay địa chỉ bưu chính cho công cụ này, nên chính sách không nêu các thông tin đó.</p>
+<p>Liên hệ về quyền riêng tư: mọi câu hỏi hoặc khiếu nại về cách Montviet HQ xử lý quyền riêng tư có thể gửi tới <a href="mailto:montviethq@gmail.com">montviethq@gmail.com</a>, do người vận hành bản cài đặt này xử lý.</p>
+<h2>2. Dịch vụ YouTube API</h2>
+<p>Montviet HQ dùng các dịch vụ YouTube API (YouTube Data API v3 và YouTube Analytics API) để đọc số liệu phân tích của kênh của chính người vận hành và hiển thị trên một bảng điều khiển.</p>
+<p>Khi dùng các tính năng YouTube của Montviet HQ, bạn đồng ý bị ràng buộc bởi Điều khoản dịch vụ của YouTube (<a href="https://www.youtube.com/t/terms" rel="noopener">https://www.youtube.com/t/terms</a>). Cách Google xử lý dữ liệu cá nhân được nêu trong Chính sách quyền riêng tư của Google (<a href="https://policies.google.com/privacy" rel="noopener">https://policies.google.com/privacy</a>).</p>
+<p>Việc sử dụng và chuyển giao thông tin nhận từ các API của Google của Montviet HQ tuân thủ Chính sách dữ liệu người dùng của Google API Services, gồm cả yêu cầu Limited Use, cũng như Điều khoản dịch vụ và Chính sách dành cho nhà phát triển của YouTube API Services.</p>
+<h2>3. Dữ liệu nào được truy cập và lưu, và vì sao</h2>
+<p>Danh tính kênh (ID và tên kênh): để xác nhận quyền truy cập thuộc đúng kênh người vận hành định kết nối.</p>
+<p>Thông tin video của kênh đó (ID, tiêu đề, ngày đăng, thời lượng): để liệt kê và gắn nhãn video trên bảng điều khiển.</p>
+<p>Số liệu phân tích phi tài chính của kênh, mỗi lần đồng bộ yêu cầu khoảng 28 ngày gần nhất (lượt xem, lượt xem có tương tác, thời gian xem, thời lượng xem trung bình, tỷ lệ xem trung bình, người đăng ký tăng và giảm): để cho người vận hành thấy hiệu quả của kênh.</p>
+<p>Cách hiển thị số liệu: đúng như YouTube trả về, kèm ngày tháng. Montviet HQ không tạo chỉ số mới hay chỉ số suy diễn từ dữ liệu này (ví dụ: hiển thị riêng người đăng ký tăng và người đăng ký giảm, không tự tính số ròng) và không bao giờ gộp dữ liệu của các kênh khác nhau thành một con số.</p>
+<p>Dữ liệu kết nối (trạng thái, quyền đã cấp, thời điểm đồng bộ, mã lỗi): để vận hành và khắc phục sự cố kết nối.</p>
+<p>Không truy cập: doanh thu hay bất kỳ số liệu tiền tệ, dữ liệu cá nhân của người xem, bình luận, dữ liệu khác của tài khoản Google (Gmail, Drive, danh bạ), hay kênh của người khác.</p>
+<h2>4. Quyền chỉ đọc</h2>
+<p>Quyền được cấp trên trang đồng ý của chính Google và giới hạn đúng hai quyền: xem tài khoản, kênh và video YouTube (youtube.readonly), và xem báo cáo YouTube Analytics phi tài chính (yt-analytics.readonly).</p>
+<p>Montviet HQ kiểm tra chỉ có hai quyền này được cấp; nếu không, sẽ thu hồi và không lưu gì. Công cụ không thể tải lên, sửa, xóa hay đăng bất cứ thứ gì.</p>
+<h2>5. Nơi lưu dữ liệu, chia sẻ và bảo vệ</h2>
+<p>Mọi thứ chỉ được lưu trên máy tính của người vận hành, trong một thư mục riêng không thuộc kho mã nguồn của dự án và không bao giờ được tải lên, công bố hay gửi tới máy chủ, dịch vụ AI hoặc bên thứ ba. Montviet HQ không có máy chủ, không có hệ thống tài khoản và không có phân tích riêng. Dữ liệu không được bán hay chia sẻ.</p>
+<p>Token cấp quyền được lưu dạng mã hóa bằng cơ chế bảo vệ dữ liệu của Windows (DPAPI) và không bao giờ hiện trên bảng điều khiển, nhật ký hay kho mã nguồn. Connector cục bộ chỉ lắng nghe trên địa chỉ loopback của máy này và kiểm tra nguồn gốc của mọi yêu cầu.</p>
+<p>Trợ lý AI: người vận hành bảo trì Montviet HQ với một trợ lý lập trình AI (Claude Code, của Anthropic), được người vận hành chấp thuận cho phát triển, kiểm thử và vận hành. Trợ lý làm việc với dữ liệu kiểm thử và kết quả kiểm tra không chứa dữ liệu từ YouTube API Services (số đếm, đạt/không đạt, trạng thái kết nối). Dữ liệu lấy từ YouTube API Services, kể cả dữ liệu tổng hợp hay suy diễn, không được gửi cho trợ lý hay bất kỳ mô hình AI nào khác.</p>
+<h2>6. Thời hạn lưu và làm mới dữ liệu</h2>
+<p>Thông tin video (tiêu đề, ngày đăng, thời lượng) và bảng video được giữ tối đa 30 ngày kể từ lần làm mới cuối: sau đó không còn được hiển thị và bị xóa.</p>
+<p>Số liệu kênh theo ngày lấy từ lần đồng bộ thực hiện sau khi phiên bản này được chấp nhận có thể được giữ làm lịch sử, hiển thị kèm ngày tháng, tối đa 365 ngày — và chỉ khi quyền truy cập được xác minh lại ít nhất 30 ngày một lần. Nếu không được xác minh trong 30 ngày, lịch sử đó bị xóa. Dữ liệu lấy trước phiên bản này vẫn theo giới hạn 30 ngày.</p>
+<p>Kiểm tra quyền: khi máy tính đang bật, Montviet HQ kiểm tra tối đa một lần mỗi ngày (và khi connector khởi động hoặc đồng bộ) rằng quyền vẫn còn hiệu lực. Lần kiểm tra chỉ gia hạn quyền, không tải số liệu phân tích mới. Nếu quyền không gia hạn được hoặc đã bị thu hồi, token và toàn bộ dữ liệu đã lưu của kênh đó bị xóa ngay.</p>
+<h2>7. Thu hồi quyền và xóa dữ liệu</h2>
+<p>Trong Montviet HQ: nút Disconnect ở trang Connections &amp; Sync thu hồi quyền tại Google trước, sau đó xóa ngay token đã lưu và toàn bộ dữ liệu đã đồng bộ của kênh (sớm hơn nhiều so với thời hạn 7 ngày mà Chính sách dành cho nhà phát triển của YouTube API Services cho phép). Việc xóa dữ liệu trong Montviet HQ không thay đổi hay xóa bất cứ thứ gì trên YouTube: kênh, video và dữ liệu của YouTube vẫn giữ nguyên.</p>
+<p>Tại Google: bạn có thể gỡ quyền bất cứ lúc nào ở trang cài đặt bảo mật của Google (<a href="https://myaccount.google.com/permissions" rel="noopener">https://myaccount.google.com/permissions</a>). Google không thông báo cho Montviet HQ; HQ phát hiện việc thu hồi ở lần kiểm tra quyền hằng ngày, lần khởi động hoặc đồng bộ kế tiếp rồi xóa ngay dữ liệu của kênh. Để xóa không phải chờ, dùng Disconnect.</p>
+<p>Người vận hành cũng có thể xóa thư mục dữ liệu riêng bất cứ lúc nào.</p>
+<h2>8. Quyền kiểm soát, thay đổi và công bố</h2>
+<p>Không có gì được kết nối nếu thiếu sự đồng ý rõ ràng của người vận hành trên trang của Google và việc chấp nhận chính sách này ở trang Privacy Policy. Người vận hành quyết định kênh nào, khi nào đồng bộ và khi nào ngắt kết nối.</p>
+<p>Khi chính sách thay đổi, phiên bản đổi theo; phiên bản mới phải được chấp nhận lại trước khi Montviet HQ kết nối hoặc đồng bộ.</p>
+<p>Công bố: chính sách này luôn có trong Montviet HQ. Bản web công khai của chính sách và thông tin ứng dụng có thể được đăng trên một dịch vụ lưu trữ web tĩnh miễn phí (ví dụ GitHub Pages); địa chỉ và tình trạng hiện tại được hiển thị trên trang Privacy Policy của Montviet HQ. Việc đăng hay chuyển bản web không làm thay đổi chính sách này. Yêu cầu của người truy cập website do dịch vụ lưu trữ đó xử lý, Montviet HQ không nhận được gì từ họ.</p>
+</div>
+<footer>Montviet HQ · privacy policy version 1.3, effective 2026-12-08 · contact <a href="mailto:montviethq@gmail.com">montviethq@gmail.com</a></footer>
+</main>
+</body>
+</html>
