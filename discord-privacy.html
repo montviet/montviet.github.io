@@ -15,16 +15,16 @@ p,li{margin:0 0 10px}.meta{color:var(--muted);font-size:14px}a{color:var(--accen
 <main>
 <nav><a href="index.html">Montviet HQ</a> · <a href="privacy.html">Privacy Policy</a> · Discord application · <a href="#vi">Tiếng Việt</a></nav>
 <h1>Montviet HQ — Discord Application Privacy Policy</h1>
-<p class="meta">Version 1.0 · effective 2026-12-11</p>
+<p class="meta">Version 1.1 · effective 2026-12-11</p>
 
 <h2>1. What this application is</h2>
-<p>The Montviet HQ Discord application is a private bot. It is installed in one private Discord server operated by Montviet. It is not offered to the public. Only the operator, the Founder &amp; CEO of Montviet, uses its commands. It runs on the operator's own computer, and only while the operator runs it. This page covers only the Discord application; YouTube and Meta are covered by the <a href="privacy.html">Montviet HQ Privacy Policy</a>. Privacy contact: <a href="mailto:montviethq@gmail.com">montviethq@gmail.com</a>.</p>
+<p>The Montviet HQ Discord application is a private bot. It is installed in one private Discord server operated by Montviet. It is not offered to the public. Only the operator, the Founder &amp; CEO of Montviet, uses its commands. It runs on the operator's own computer, while that computer is on. This page covers only the Discord application; YouTube and Meta are covered by the <a href="privacy.html">Montviet HQ Privacy Policy</a>. Privacy contact: <a href="mailto:montviethq@gmail.com">montviethq@gmail.com</a>.</p>
 
 <h2>2. What it does and what data it handles</h2>
 <p><b>Slash commands</b> (/status, /projects, /tasks, /help), in the operator's private channel only. They are accepted only from the operator's Discord account; others are refused. For each command it keeps the interaction identifier, the time, the command name, the outcome, and a hash of the request (not the request itself). It does not keep display names, message content or other users' data. Replies are visible only to the person who used the command.</p>
 <p><b>Notifications</b> to the operator's private channels (task status, approval requests, bot status). These are short texts written by Montviet's own system. For each one it keeps an event identifier, the category, the target channel, the text, the delivery state and the times.</p>
 <p><b>Authorization and audit</b>: a tamper-evident log of the bot's own actions, made of event types, outcomes, counts and short codes. It never contains message content or display names, but it may contain identifiers of the operator's server, channels and interactions.</p>
-<p><b>Game update intake</b>, only when the operator starts it.</p>
+<p><b>Game update intake</b>, automatically every few minutes while the operator's computer is on.</p>
 <ul>
 <li>It reads one channel of the operator's server. That channel receives official announcements that Discord re-posts from the game servers the operator follows (Discord "Channel Following").</li>
 <li>With a separate decision, it may also receive one announcement forwarded by hand by the operator's own account.</li>
@@ -34,7 +34,9 @@ p,li{margin:0 0 10px}.meta{color:var(--muted);font-size:14px}a{color:var(--accen
 <p>The application does <b>not</b> read direct messages, member lists, user profiles, presence or voice. It reads no other channel, and it does not post in the game update channel.</p>
 
 <h2>3. How the data is used</h2>
-<p>Only for the functions above: running the operator's private headquarters tools, and following official updates of the games Montviet covers for its own video showcases and website update notes. Announcement text is not republished verbatim. The data is not used for advertising, is not sold or licensed, and is not used to train machine-learning or AI models. It is not sent to AI services. If that ever changes, this policy will be updated first, and the change will meet Discord's terms for sharing with service providers.</p>
+<p>Only for the functions above: running the operator's private headquarters tools, and following official updates of the games Montviet covers for its own video showcases and website update notes. Announcement text is not republished verbatim. The data is not used for advertising, is not sold or licensed, and is not used to train machine-learning or AI models.</p>
+<p><b>AI processing on the operator's computer.</b> An AI model runs locally on the operator's own computer. It classifies each collected announcement, summarizes it, translates it into Vietnamese, and lists the game, version, characters, features and events it mentions. These results are marked as automatic and unverified, are shown only on the operator's private dashboard, and are kept with the announcement under the same retention. Neither the announcements nor the results are sent to any external AI service, and nothing is used to train a model. If external processing is ever considered, this policy will be updated first, and the change will meet Discord's terms for sharing with service providers.</p>
+<p><b>Operator notes.</b> On the dashboard the operator can mark an automatic result as reviewed or wrong, or add a short note. These notes stay on the operator's computer, are encrypted at rest, and are deleted together with the announcement they refer to.</p>
 
 <h2>4. Sharing</h2>
 <p>The data is not shared, sold, licensed or disclosed to anyone, except where the law requires it.</p>
@@ -49,11 +51,11 @@ p,li{margin:0 0 10px}.meta{color:var(--muted);font-size:14px}a{color:var(--accen
 <p>The identifiers of the operator's own server and channels, which the operator entered, are kept in a local configuration file.</p>
 
 <h2>6. Retention and deletion</h2>
-<p>Retention limits are applied when the application runs. Because it runs only when the operator starts it, a record past its limit is deleted at the next run or purge, not at the exact moment the limit passes; if the computer is off, deletion waits until the next run.</p>
+<p>Retention limits are applied each time collection runs, every few minutes while the operator's computer is on. When the computer is off, deletion waits until it is on again; nothing is deleted at the exact moment a limit passes.</p>
 <ul>
 <li>Command records: removed once they are older than 30 days, each time the bot starts. Delivered or failed notification records: removed once their last update is older than 30 days, each time the bot starts. The audit log is kept while the application operates, as security evidence.</li>
 <li>Game update records: kept for at most 180 days, removed at the next collection run or purge after that. They are removed earlier when no longer needed, or on a valid request.</li>
-<li>Detecting deletions: each collection run re-checks only the latest 50 messages of the channel. A re-posted announcement that was deleted at its source, or deleted from the channel, is noticed at the <b>next run</b>, and only while it is among those 50 messages; its stored text is then erased. A deletion outside that window is not detected, and the text stays until the retention limit or a deletion request. For a forwarded announcement, only deletion from the channel can be noticed, not deletion of the original.</li>
+<li>Detecting deletions: when no backlog of new messages remains, a collection run re-checks only the latest 50 messages of the channel. A re-posted announcement that was deleted at its source, or from the channel, is noticed at the next such run, and only while it is among those 50 messages; its stored text and the AI results are then erased. A deletion outside that window is not detected, and the text stays until the retention limit or a deletion request. For a forwarded announcement, only deletion from the channel can be noticed, not deletion of the original.</li>
 <li>A deleted or expired game update leaves only a content-free marker (a one-way hash), so the same message is not collected again. Markers are removed after 180 days, at the next run or purge.</li>
 <li>Everything is deleted if the application stops operating, or if Discord requests it.</li>
 </ul>
@@ -66,16 +68,16 @@ p,li{margin:0 0 10px}.meta{color:var(--muted);font-size:14px}a{color:var(--accen
 
 <div class="lang" id="vi">
 <h1>Montviet HQ — Chính sách quyền riêng tư của ứng dụng Discord</h1>
-<p class="meta">Phiên bản 1.0 · hiệu lực 2026-12-11</p>
+<p class="meta">Phiên bản 1.1 · hiệu lực 2026-12-11</p>
 
 <h2>1. Ứng dụng này là gì</h2>
-<p>Ứng dụng Discord Montviet HQ là một bot riêng. Bot chỉ được cài trong một máy chủ Discord riêng do Montviet vận hành và không cung cấp cho công chúng. Chỉ người vận hành (Founder &amp; CEO của Montviet) dùng các lệnh của bot. Bot chạy trên máy tính của người vận hành, và chỉ khi người vận hành cho chạy. Trang này chỉ nói về ứng dụng Discord; YouTube và Meta được nêu trong <a href="privacy.html">Chính sách quyền riêng tư Montviet HQ</a>. Liên hệ về quyền riêng tư: <a href="mailto:montviethq@gmail.com">montviethq@gmail.com</a>.</p>
+<p>Ứng dụng Discord Montviet HQ là một bot riêng. Bot chỉ được cài trong một máy chủ Discord riêng do Montviet vận hành và không cung cấp cho công chúng. Chỉ người vận hành (Founder &amp; CEO của Montviet) dùng các lệnh của bot. Bot chạy trên máy tính của người vận hành, khi máy đang bật. Trang này chỉ nói về ứng dụng Discord; YouTube và Meta được nêu trong <a href="privacy.html">Chính sách quyền riêng tư Montviet HQ</a>. Liên hệ về quyền riêng tư: <a href="mailto:montviethq@gmail.com">montviethq@gmail.com</a>.</p>
 
 <h2>2. Chức năng và dữ liệu</h2>
 <p><b>Lệnh slash</b> (/status, /projects, /tasks, /help), chỉ trong kênh riêng của người vận hành. Bot chỉ nhận lệnh từ tài khoản Discord của người vận hành và từ chối mọi tài khoản khác. Với mỗi lệnh, bot lưu mã tương tác, thời điểm, tên lệnh, kết quả và hash của yêu cầu (không lưu chính yêu cầu). Bot không lưu tên hiển thị, nội dung tin nhắn hay dữ liệu của người khác. Phản hồi chỉ người dùng lệnh nhìn thấy.</p>
 <p><b>Thông báo</b> gửi vào các kênh riêng của người vận hành (trạng thái nhiệm vụ, yêu cầu phê duyệt, trạng thái bot). Đây là các đoạn văn ngắn do hệ thống Montviet tự soạn. Với mỗi thông báo, bot lưu mã sự kiện, loại, kênh đích, nội dung, trạng thái gửi và thời điểm.</p>
 <p><b>Phân quyền và kiểm toán</b>: nhật ký chống chỉnh sửa về các hành động của chính bot, gồm loại sự kiện, kết quả, số đếm và mã ngắn. Nhật ký không bao giờ chứa nội dung tin nhắn hay tên hiển thị, nhưng có thể chứa mã định danh máy chủ, kênh và tương tác của người vận hành.</p>
-<p><b>Tiếp nhận cập nhật game</b>, chỉ khi người vận hành khởi chạy.</p>
+<p><b>Tiếp nhận cập nhật game</b>, tự động vài phút một lần khi máy của người vận hành đang bật.</p>
 <ul>
 <li>Bot đọc một kênh trong máy chủ của người vận hành. Kênh này nhận các thông báo chính thức mà Discord đăng lại từ máy chủ của các game người vận hành theo dõi (tính năng "Theo dõi kênh" của Discord).</li>
 <li>Khi có quyết định riêng, kênh có thể nhận thêm một thông báo do chính tài khoản của người vận hành chuyển tiếp bằng tay.</li>
@@ -85,7 +87,9 @@ p,li{margin:0 0 10px}.meta{color:var(--muted);font-size:14px}a{color:var(--accen
 <p>Ứng dụng <b>không</b> đọc tin nhắn riêng, danh sách thành viên, hồ sơ người dùng, trạng thái hoạt động hay thoại. Bot không đọc kênh nào khác và không đăng tin trong kênh cập nhật game.</p>
 
 <h2>3. Cách dữ liệu được sử dụng</h2>
-<p>Dữ liệu chỉ dùng cho các chức năng trên: vận hành công cụ quản trị riêng của người vận hành, và theo dõi cập nhật chính thức của các game Montviet làm nội dung, phục vụ video giới thiệu và ghi chú cập nhật trên website. Nội dung thông báo không được đăng lại nguyên văn. Dữ liệu không dùng cho quảng cáo, không bán hay cấp phép, và không dùng để huấn luyện mô hình học máy hay AI. Dữ liệu không được gửi tới dịch vụ AI. Nếu điều này thay đổi, chính sách sẽ được cập nhật trước, và thay đổi sẽ tuân thủ điều khoản của Discord về chia sẻ với nhà cung cấp dịch vụ.</p>
+<p>Dữ liệu chỉ dùng cho các chức năng trên: vận hành công cụ quản trị riêng của người vận hành, và theo dõi cập nhật chính thức của các game Montviet làm nội dung, phục vụ video giới thiệu và ghi chú cập nhật trên website. Nội dung thông báo không được đăng lại nguyên văn. Dữ liệu không dùng cho quảng cáo, không bán hay cấp phép, và không dùng để huấn luyện mô hình học máy hay AI.</p>
+<p><b>Xử lý bằng AI trên máy của người vận hành.</b> Một mô hình AI chạy cục bộ trên máy của người vận hành. Mô hình phân loại từng thông báo thu được, tóm tắt, dịch sang tiếng Việt, và liệt kê game, phiên bản, nhân vật, tính năng và sự kiện được nhắc tới. Các kết quả này được ghi rõ là tự động và chưa kiểm chứng, chỉ hiển thị trên bảng điều khiển riêng của người vận hành, và được lưu cùng thông báo theo cùng thời hạn. Cả thông báo lẫn kết quả đều không được gửi tới dịch vụ AI bên ngoài, và không dùng để huấn luyện mô hình. Nếu sau này cân nhắc xử lý bên ngoài, chính sách này sẽ được cập nhật trước, và thay đổi sẽ tuân thủ điều khoản của Discord về chia sẻ với nhà cung cấp dịch vụ.</p>
+<p><b>Ghi chú của người vận hành.</b> Trên bảng điều khiển, người vận hành có thể đánh dấu một kết quả tự động là đã xem hoặc sai, hoặc thêm ghi chú ngắn. Các ghi chú này nằm trên máy của người vận hành, được mã hóa khi lưu, và bị xóa cùng thông báo mà chúng gắn với.</p>
 
 <h2>4. Chia sẻ</h2>
 <p>Dữ liệu không được chia sẻ, bán, cấp phép hay tiết lộ cho bất kỳ ai, trừ khi pháp luật yêu cầu.</p>
@@ -100,11 +104,11 @@ p,li{margin:0 0 10px}.meta{color:var(--muted);font-size:14px}a{color:var(--accen
 <p>Mã định danh máy chủ và kênh do chính người vận hành nhập được giữ trong một tệp cấu hình cục bộ.</p>
 
 <h2>6. Thời hạn lưu và xóa</h2>
-<p>Thời hạn lưu được áp dụng khi ứng dụng chạy. Vì ứng dụng chỉ chạy khi người vận hành khởi chạy, bản ghi quá hạn sẽ bị xóa ở lần chạy hoặc lần dọn dẹp kế tiếp, không đúng vào thời điểm hết hạn; nếu máy tắt, việc xóa chờ tới lần chạy sau.</p>
+<p>Thời hạn lưu được áp dụng mỗi lần thu thập, tức vài phút một lần khi máy của người vận hành đang bật. Khi máy tắt, việc xóa chờ tới lúc máy bật lại; không có gì bị xóa đúng vào thời điểm hết hạn.</p>
 <ul>
 <li>Bản ghi lệnh: bị xóa khi đã quá 30 ngày, vào mỗi lần bot khởi động. Thông báo đã gửi hoặc gửi lỗi: bị xóa khi lần cập nhật cuối đã quá 30 ngày, vào mỗi lần bot khởi động. Nhật ký kiểm toán được giữ khi ứng dụng còn hoạt động, làm bằng chứng an ninh.</li>
 <li>Bản ghi cập nhật game: giữ tối đa 180 ngày, sau đó bị xóa ở lần thu thập hoặc lần dọn dẹp kế tiếp. Bản ghi bị xóa sớm hơn khi không còn cần, hoặc khi có yêu cầu hợp lệ.</li>
-<li>Phát hiện việc xóa: mỗi lần thu thập chỉ kiểm lại 50 tin mới nhất của kênh. Một thông báo được đăng lại mà đã bị xóa ở nguồn, hoặc bị xóa khỏi kênh, sẽ được phát hiện ở <b>lần chạy kế tiếp</b>, và chỉ khi tin đó còn nằm trong 50 tin ấy; khi đó nội dung đã lưu bị xóa. Việc xóa nằm ngoài phạm vi đó không được phát hiện, và nội dung còn lại tới hết hạn lưu hoặc tới khi có yêu cầu xóa. Với thông báo được chuyển tiếp, chỉ phát hiện được việc xóa khỏi kênh, không phát hiện được việc xóa tin gốc.</li>
+<li>Phát hiện việc xóa: khi không còn tin mới tồn đọng, một lần thu thập chỉ kiểm lại 50 tin mới nhất của kênh. Một thông báo được đăng lại mà đã bị xóa ở nguồn, hoặc bị xóa khỏi kênh, sẽ được phát hiện ở lần chạy như vậy kế tiếp, và chỉ khi tin đó còn nằm trong 50 tin ấy; khi đó nội dung đã lưu và kết quả AI bị xóa. Việc xóa nằm ngoài phạm vi đó không được phát hiện, và nội dung còn lại tới hết hạn lưu hoặc tới khi có yêu cầu xóa. Với thông báo được chuyển tiếp, chỉ phát hiện được việc xóa khỏi kênh, không phát hiện được việc xóa tin gốc.</li>
 <li>Bản cập nhật game đã xóa hoặc hết hạn chỉ để lại một dấu không chứa nội dung (hash một chiều), để cùng tin đó không bị thu thập lại. Các dấu này bị xóa sau 180 ngày, ở lần chạy hoặc lần dọn dẹp kế tiếp.</li>
 <li>Toàn bộ dữ liệu bị xóa nếu ứng dụng ngừng hoạt động, hoặc khi Discord yêu cầu.</li>
 </ul>
@@ -115,7 +119,7 @@ p,li{margin:0 0 10px}.meta{color:var(--muted);font-size:14px}a{color:var(--accen
 <h2>8. Thay đổi</h2>
 <p>Mọi thay đổi được công bố tại địa chỉ này, kèm phiên bản và ngày hiệu lực mới.</p>
 </div>
-<footer>Montviet HQ · Discord application privacy policy · version 1.0, effective 2026-12-11 · contact <a href="mailto:montviethq@gmail.com">montviethq@gmail.com</a></footer>
+<footer>Montviet HQ · Discord application privacy policy · version 1.1, effective 2026-12-11 · contact <a href="mailto:montviethq@gmail.com">montviethq@gmail.com</a></footer>
 </main>
 </body>
 </html>
